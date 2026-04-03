@@ -1,0 +1,11 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<div style="background:white;border-radius:8px;padding:3rem;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.1);max-width:500px;margin:0 auto">
+    <p style="font-size:64px;margin-bottom:1rem">✅</p>
+    <h2 style="color:#27ae60;margin-bottom:0.5rem">Order Placed!</h2>
+    <p style="color:#666;margin-bottom:0.5rem">Order ID: #{{ order.id }}</p>
+    <p style="color:#666;margin-bottom:2rem">Thank you for shopping with ShopEasy!</p>
+    <a href="/orders/" class="btn btn-secondary" style="margin-right:1rem">View Orders</a>
+    <a href="/" class="btn btn-primary">Continue Shopping</a>
+</div>
+{% endblock %}

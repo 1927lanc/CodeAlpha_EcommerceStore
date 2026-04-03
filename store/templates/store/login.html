@@ -1,0 +1,18 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<div style="background:white;border-radius:8px;padding:2rem;max-width:400px;margin:0 auto;box-shadow:0 2px 8px rgba(0,0,0,0.1)">
+    <h2 style="margin-bottom:1.5rem;text-align:center">Login</h2>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <div style="margin-bottom:1rem">
+            <label style="display:block;margin-bottom:4px;font-size:14px;font-weight:bold">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<p style="color:red;font-size:12px">{{ field.errors }}</p>{% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:12px;font-size:16px">Login</button>
+    </form>
+    <p style="text-align:center;margin-top:1rem;font-size:14px">No account? <a href="/register/">Register here</a></p>
+</div>
+{% endblock %}

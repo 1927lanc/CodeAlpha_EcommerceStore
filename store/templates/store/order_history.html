@@ -1,0 +1,25 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<h2 style="margin-bottom:1.5rem">Your Orders</h2>
+{% if orders %}
+{% for order in orders %}
+<div style="background:white;border-radius:8px;padding:1.5rem;box-shadow:0 2px 8px rgba(0,0,0,0.1);margin-bottom:1rem">
+    <div style="display:flex;justify-content:space-between;margin-bottom:1rem">
+        <h4>Order #{{ order.id }}</h4>
+        <span style="color:#27ae60;font-size:13px">{{ order.created_at|date:"d M Y" }}</span>
+    </div>
+    {% for item in order.items.all %}
+    <div style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid #eee;font-size:14px">
+        <span>{{ item.product.name }} x {{ item.quantity }}</span>
+        <span style="color:#e74c3c">₹{{ item.get_total_price }}</span>
+    </div>
+    {% endfor %}
+    <p style="text-align:right;font-weight:bold;margin-top:1rem">Total: ₹{{ order.get_total }}</p>
+</div>
+{% endfor %}
+{% else %}
+<div style="background:white;border-radius:8px;padding:3rem;text-align:center">
+    <p style="color:#666">No orders yet. <a href="/">Start shopping!</a></p>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,30 @@
+ {% extends 'store/base.html' %}
+{% block content %}
+<h2 style="margin-bottom:1.5rem">Your Cart</h2>
+{% if cart_items %}
+<div style="background:white;border-radius:8px;padding:1.5rem;box-shadow:0 2px 8px rgba(0,0,0,0.1)">
+    {% for item in cart_items %}
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-bottom:1px solid #eee">
+        <div>
+            <h4>{{ item.product.name }}</h4>
+            <p style="color:#666;font-size:13px">₹{{ item.product.price }} x {{ item.quantity }}</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:1rem">
+            <span style="font-weight:bold;color:#e74c3c">₹{{ item.get_total_price }}</span>
+            <a href="/cart/remove/{{ item.pk }}/" class="btn btn-danger" style="font-size:12px">Remove</a>
+        </div>
+    </div>
+    {% endfor %}
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem">
+        <h3>Total: ₹{{ total }}</h3>
+        <a href="/checkout/" class="btn btn-primary">Checkout</a>
+    </div>
+</div>
+{% else %}
+<div style="background:white;border-radius:8px;padding:3rem;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.1)">
+    <p style="font-size:48px;margin-bottom:1rem">🛒</p>
+    <p style="color:#666;margin-bottom:1rem">Your cart is empty</p>
+    <a href="/" class="btn btn-primary">Start Shopping</a>
+</div>
+{% endif %}
+{% endblock %}
